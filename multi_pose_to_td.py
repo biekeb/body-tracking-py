@@ -4,7 +4,7 @@ from mediapipe.tasks.python.vision import PoseLandmarker, PoseLandmarkerOptions,
 from pythonosc import udp_client
 import numpy as np
 
-# --- TouchDesigner OSC setup (TD default port 7000)
+# --- TouchDesigner OSC setup
 osc = udp_client.SimpleUDPClient("127.0.0.1", 7000)
 
 # --- Load the Mediapipe model
@@ -34,7 +34,7 @@ JOINTS = {
 # --- State tracking
 last_positions = {0: None, 1: None}
 last_move_time = {0: time.time(), 1: time.time()}
-MOVE_THRESHOLD = 0.06  # higher = less sensitive
+MOVE_THRESHOLD = 0.06  
 
 cap = cv2.VideoCapture(0)
 print("✅ Red Light / Green Light pose tracker running. Press ESC to quit.")
@@ -50,7 +50,7 @@ while True:
     timestamp = int(time.time() * 1000)
     result = landmarker.detect_for_video(mp_img, timestamp)
 
-    # Assume both players invisible by default
+
     visible_flags = [0, 0]
 
     if result.pose_landmarks:
@@ -114,3 +114,4 @@ while True:
 
 cap.release()
 cv2.destroyAllWindows()
+
